@@ -238,11 +238,6 @@ tnoremap <C-t> <C-w>c
 " Operator pending mapping for stuff inside parentheses
 onoremap p i(
 
-" Workaround for copy/pasting to the system clipboard on Wayland.
-" Requires the wl-copy utility
-" https://archlinux.org/packages/extra/x86_64/wl-clipboard/
-vnoremap <silent> <leader>y :w !wl-copy<CR><CR>
-
 " Fuzzy find files with ctrl-p. Note that the FZF plugin
 " is handled a bit differently compared to the others.
 " Most linux distros ship fzf.vim with their fzf package,
