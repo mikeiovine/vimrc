@@ -30,6 +30,9 @@ function s:EchoWarning(msg) abort
     echohl None
 endfunction
 
+" Automatic detection doesn't work very well on some terminals (alacritty)
+set background=dark
+
 " Colors
 try
     colorscheme retrobox
