@@ -23,6 +23,8 @@ let g:ale_virtualtext_cursor = 0
 let g:ale_fix_on_save = 1
 " I use YCM for LSP stuff, so I only need ALE's linting capabilities.
 let g:ale_disable_lsp = 1
+" Lint on insert leave does not play nice with YCM, see workaround in plugin_autocmds
+let g:ale_lint_on_insert_leave = 0
 
 function s:EchoWarning(msg) abort
     echohl WarningMsg
@@ -274,6 +276,13 @@ endfunction
 augroup plugin_autocmds
     autocmd!
     autocmd User CommentaryPost call s:CommentaryHack()
+
+    " Workaround for an ALE issue. They use i*:*, which runs a lint
+    " every time YCM changes the mode to ic. That runs the linter
+    " a ton - I only want to run it when I leave insert mode. This
+    " pattern i*:n only matches insert mode -> normal mode.
+    autocmd!
+    autocmd ModeChanged i*:n call ale#Queue(0)
 augroup END
 
 " Helpers for abbreviations (I mostly have these defined in ftplugin).
