@@ -281,7 +281,6 @@ augroup plugin_autocmds
     " every time YCM changes the mode to ic. That runs the linter
     " a ton - I only want to run it when I leave insert mode. This
     " pattern i*:n only matches insert mode -> normal mode.
-    autocmd!
     autocmd ModeChanged i*:n call ale#Queue(0)
 augroup END
 
